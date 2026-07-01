@@ -1,0 +1,41 @@
+# Android / Gradle
+*.iml
+.gradle/
+local.properties
+.idea/
+.DS_Store
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+bin/
+gen/
+out/
+release/
+keystore.properties
+*.jks
+*.keystore
+
+# Kotlin / JVM
+*.class
+*.jar
+*.war
+*.ear
+hs_err_pid*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Android Studio
+*.orig
+*.bak
+.navigation/
+lint/
+proguard/
+google-services.json
