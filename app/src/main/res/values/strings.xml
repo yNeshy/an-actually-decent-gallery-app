@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Gallery</string>
+    <string name="tab_pictures">Pictures</string>
+    <string name="tab_albums">Albums</string>
+    <string name="permission_rationale">Gallery needs access to your images and videos to display them.</string>
+    <string name="permission_denied_message">Permission denied. Grant media access in Settings to use Gallery.</string>
+    <string name="open_settings">Open Settings</string>
+    <string name="no_media_found">No media found</string>
+    <string name="no_albums_found">No albums found</string>
+</resources>
