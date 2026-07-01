@@ -14,11 +14,6 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-sealed interface GalleryListItem {
-    data class Header(val label: String) : GalleryListItem
-    data class Media(val item: MediaItem) : GalleryListItem
-}
-
 class GalleryViewModel(repository: MediaRepository) : ViewModel() {
 
     val allMedia: StateFlow<List<MediaItem>> = repository

@@ -14,21 +14,8 @@ class ThumbnailStripState(
     private val durationMs: Long,
 ) {
     companion object {
-        private const val MAX_FRAMES = 60
-        private const val MIN_FRAMES = 10
         private const val THUMB_WIDTH = 80
         private const val THUMB_HEIGHT = 60
-
-        fun frameCount(durationMs: Long): Int {
-            val secs = durationMs / 1000
-            return when {
-                secs <= 30 -> MIN_FRAMES
-                secs <= 120 -> 20
-                secs <= 300 -> 30
-                secs <= 600 -> 45
-                else -> MAX_FRAMES
-            }.coerceAtLeast(MIN_FRAMES)
-        }
     }
 
     private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
@@ -42,7 +29,7 @@ class ThumbnailStripState(
             val retriever = MediaMetadataRetriever()
             try {
                 retriever.setDataSource(context, uri)
-                val count = frameCount(durationMs)
+                val count = FrameCountCalculator.frameCount(durationMs)
                 val interval = if (count > 1) durationMs / (count - 1) else 0L
 
                 for (i in 0 until count) {
